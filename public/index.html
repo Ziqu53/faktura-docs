@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фактура · Реестр заказов</title>
+  <meta name="description" content="Статусы, состав заказов, счета в PDF с QR-кодом и отчёты Excel.">
+  <link rel="icon" href="/sign.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="/" class="brand"><img src="/sign.svg" width="38" height="38" alt="">Фактура</a>
+      <span class="area">Документы по заказам</span>
+      <button id="info" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1M12 7.5v.1"/></svg>Об экспорте</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title-row">
+      <h1>Реестр заказов</h1>
+      <a class="export-button disabled" id="exportButton" aria-disabled="true" href="/api/orders/export/xlsx">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Экспорт в Excel (.xlsx)
+      </a>
+    </div>
+    <section class="summary" aria-label="Показатели выборки">
+      <article class="balance">
+        <h2>Сумма выборки</h2>
+        <strong id="statTotal">—</strong>
+        <small id="selection">Все статусы</small>
+      </article>
+      <article>
+        <h2>Заказов в выборке</h2>
+        <strong id="statOrders">—</strong>
+        <div class="distribution" id="distribution"></div>
+      </article>
+      <article>
+        <h2>Товарных позиций</h2>
+        <strong id="statPositions">—</strong>
+        <small>Единиц товара <b id="units">—</b></small>
+        <svg class="box" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5m-10 5v10M7 4.5l10 5V13"/></svg>
+      </article>
+    </section>
+    <section id="orders" aria-labelledby="ordersHeading">
+      <header class="heading">
+        <h2 id="ordersHeading">Заказы</h2>
+        <label for="statusFilter">Статус</label>
+        <select id="statusFilter" name="status">
+          <option value="">Все</option><option value="new">Новые</option>
+          <option value="paid">Оплаченные</option><option value="cancelled">Отменённые</option>
+        </select>
+        <select id="mobileSort" aria-label="Сортировка">
+          <option value="number">По номеру</option><option value="customer">По клиенту</option>
+          <option value="status">По статусу</option><option value="positions">По позициям</option>
+          <option value="total">По сумме ↑</option><option value="highest">По сумме ↓</option>
+        </select>
+      </header>
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th aria-sort="ascending"><button data-sort="number">Заказ</button></th>
+            <th><button data-sort="customer">Клиент</button></th>
+            <th><button data-sort="status">Статус</button></th>
+            <th class="numeric"><button data-sort="positions">Позиций</button></th>
+            <th class="numeric"><button data-sort="total">Сумма</button></th>
+            <th>Документы</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+      <p id="pageError" role="alert" hidden></p>
+      <footer class="table-footer">
+        <span id="resultSummary" aria-live="polite"></span>
+        <span>Нажмите на число позиций, чтобы посмотреть состав заказа.</span>
+      </footer>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>Фактура · Практическая работа № 4.3</span><span>Express / PDFKit / ExcelJS</span></footer>
+  <dialog id="orderDialog" aria-labelledby="orderTitle">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <h2 id="orderTitle"></h2>
+    <p id="buyer"></p>
+    <ol id="items"></ol>
+    <div class="dialog-foot"><strong id="detailSum"></strong><a id="detailPdf" target="_blank" rel="noopener">Открыть PDF ↗</a></div>
+  </dialog>
+  <dialog id="infoDialog" aria-labelledby="infoTitle">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <h2 id="infoTitle">Об экспорте</h2>
+    <h3>Счёт в PDF</h3>
+    <p>Откройте счёт в новой вкладке или скачайте его. В многостраничном документе заголовок таблицы повторяется на каждой странице.</p>
+    <h3>Проверка по QR-коду</h3>
+    <p>Код в счёте и номер в реестре ведут к данным заказа в JSON. Для перехода нужен доступ к серверу, на котором создан PDF.</p>
+    <h3>Книга Excel</h3>
+    <p>В отчёт попадают заказы выбранного статуса. Первый лист содержит сводку, второй — все позиции с количеством, ценой и формулами расчёта сумм.</p>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
+

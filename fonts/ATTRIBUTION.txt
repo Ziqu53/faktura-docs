@@ -1,0 +1,16 @@
+Liberation Sans 2.1.5
+Regular (LiberationSans-Regular.ttf) and Bold (LiberationSans-Bold.ttf)
+
+Designer: Steve Matteson. Manufacturer: Ascender Corporation.
+Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
+
+The font files are distributed unmodified under the SIL Open Font License 1.1.
+The complete copyright notice and license are reproduced in LICENSE_LIBERATION.
+
+Upstream: https://github.com/liberationfonts/liberation-fonts
+Distribution: Debian, fonts-liberation2 version 2.1.5-1
+Package: https://deb.debian.org/debian/pool/main/f/fonts-liberation2/fonts-liberation2_2.1.5-1_all.deb
+SHA-256 (package): 35ffaa54f117e633e89a5da89af235a073b34dbe582726fbf6989568f7fd9bda
+Files in package: usr/share/fonts/truetype/liberation2/
+Copyright file: usr/share/doc/fonts-liberation2/copyright

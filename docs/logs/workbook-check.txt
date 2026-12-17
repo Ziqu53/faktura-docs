@@ -1,0 +1,27 @@
+node-docs-generator · проверка книги после пересчёта LibreOffice
+================================================================
+
+ЛИСТ: Сводка по заказам; строк: 6; столбцов: 6; frozen ySplit=1; autoFilter="A1:F5"
+Ширины: A=16, B=14, C=29, D=11, E=11, F=18
+Шапка: Номер | Дата | Клиент | Статус | Позиций | Итоговая сумма
+  A2: INV-2026-001  [numFmt=General, bold]
+  B2: 2026-12-08  [numFmt=dd.mm.yyyy]
+  E2: 28  [numFmt=0]
+  F2: =SUMIF('Детализация позиций'!$B$2:$B$41,A2,'Детализация позиций'!$F$2:$F$41) → 1648150  [numFmt=#,##0.00" ₽"]
+  A6: Итого  [numFmt=General, bold]
+  D6: =COUNTA(A2:A5) → 4  [numFmt=0" зак.", bold]
+  E6: =SUM(E2:E5) → 40  [numFmt=0, bold]
+  F6: =SUM(F2:F5) → 1848500  [numFmt=#,##0.00" ₽", bold]
+
+ЛИСТ: Детализация позиций; строк: 42; столбцов: 6; frozen ySplit=1; autoFilter="A1:F41"
+Ширины: A=10, B=16, C=50, D=10, E=16, F=18
+Шапка: № | Номер заказа | Наименование позиции | Кол-во | Цена, ₽ | Сумма, ₽
+  A2: 1  [numFmt=General]
+  B2: INV-2026-001  [numFmt=General, bold]
+  D2: 2  [numFmt=0]
+  E2: 189990  [numFmt=#,##0.00" ₽"]
+  F2: =D2*E2 → 379980  [numFmt=#,##0.00" ₽"]
+  B42: Итого  [numFmt=General, bold]
+  D42: =COUNTA(B2:B41) → 40  [numFmt=0" поз.", bold]
+  E42: 130  [numFmt=0" ед.", bold]
+  F42: =SUM(F2:F41) → 1848500  [numFmt=#,##0.00" ₽", bold]

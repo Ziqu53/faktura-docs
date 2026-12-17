@@ -1,0 +1,23 @@
+﻿
+> node-docs-generator@1.0.0 test
+> node --test tests/api.test.js
+
+✔ data/orders.js: 4 заказа, статусы new/paid/cancelled, крупный заказ 28 позиций и длинные названия (203.1426ms)
+✔ GET /api/orders: все и фильтры new / paid / cancelled / неизвестный (93.666ms)
+✔ GET /api/orders/:id: JSON заказа и 404 для отсутствующего (14.3893ms)
+✔ QR: createVerificationQr возвращает PNG Buffer из памяти и декодируется в verifyUrl (134.1424ms)
+✔ GET /api/orders/1/pdf: inline PDF, кириллица, 2 страницы, QR, длинные строки, повтор шапки и нумерация (1035.5997ms)
+✔ PDF: ?download=1 → attachment; малый заказ — 1 страница «Страница 1 из 1»; 404 JSON (385.4527ms)
+✔ XLSX без фильтра: MIME, attachment, 2 листа, frozen, autoFilter, стили и ширины (226.9108ms)
+✔ XLSX Сводка: строки заказов, SUMIF, живой итог SUM и COUNTA, стили итоговой строки (86.2437ms)
+✔ XLSX Детализация: 40 позиций, числовые qty/price, формулы D*E, SUM/COUNTA в итоге (58.1661ms)
+✔ XLSX фильтр paid: только 2 заказа и 33 позиции; пересчитанные итоги и адреса формул корректны (94.0336ms)
+✔ XLSX фильтр без заказов → 404 JSON до старта файла; формат денег и итог совпадают с JS (65.0464ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4880.1302

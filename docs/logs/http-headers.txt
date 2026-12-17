@@ -1,0 +1,51 @@
+node-docs-generator · фактические HTTP-заголовки
+=======================================================
+
+PDF inline: GET /api/orders/1/pdf
+  HTTP 200
+  Content-Type: application/pdf
+  Content-Disposition: inline; filename="order-INV-2026-001.pdf"
+  Cache-Control: no-store
+  Transfer-Encoding: chunked
+  Байт: 69453
+
+PDF attachment: GET /api/orders/1/pdf?download=1
+  HTTP 200
+  Content-Type: application/pdf
+  Content-Disposition: attachment; filename="order-INV-2026-001.pdf"
+  Cache-Control: no-store
+  Transfer-Encoding: chunked
+  Байт: 69453
+
+XLSX все: GET /api/orders/export/xlsx
+  HTTP 200
+  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  Content-Disposition: attachment; filename="orders-report.xlsx"
+  Cache-Control: no-store
+  Transfer-Encoding: chunked
+  Байт: 12816
+
+XLSX paid: GET /api/orders/export/xlsx?status=paid
+  HTTP 200
+  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  Content-Disposition: attachment; filename="orders-report.xlsx"
+  Cache-Control: no-store
+  Transfer-Encoding: chunked
+  Байт: 12106
+
+PDF 404: GET /api/orders/999/pdf
+  HTTP 404
+  Content-Type: application/json; charset=utf-8
+  Content-Disposition: —
+  Cache-Control: —
+  Transfer-Encoding: —
+  Байт: 65
+
+XLSX пустой фильтр: GET /api/orders/export/xlsx?status=nope
+  HTTP 404
+  Content-Type: application/json; charset=utf-8
+  Content-Disposition: —
+  Cache-Control: —
+  Transfer-Encoding: —
+  Байт: 95
+
